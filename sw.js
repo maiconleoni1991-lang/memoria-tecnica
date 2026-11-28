@@ -1,4 +1,4 @@
-const CACHE='memoria-tecnica-pwa-v8';
+const CACHE='memoria-tecnica-pwa-v9';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('memoria-tecnica-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
