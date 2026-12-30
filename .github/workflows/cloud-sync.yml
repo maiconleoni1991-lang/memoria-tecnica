@@ -1,0 +1,19 @@
+name: Validar Memória Técnica
+on:
+  pull_request:
+    paths: ['index.html', 'sw.js', 'tests/**', '.github/workflows/cloud-sync.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', 'sw.js', 'tests/**', '.github/workflows/cloud-sync.yml']
+permissions:
+  contents: read
+jobs:
+  cloud-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar sintaxe, sincronização e cache
+        run: node tests/cloud-sync.cjs
